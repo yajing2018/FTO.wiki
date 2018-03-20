@@ -42,3 +42,5 @@ cd ${sub}
     dwibiascorrect mr_dwi_denoised_gibbs_preproc.mif.gz mr_dwi_denoised_gibbs_preproc_bias.mif.gz -ants -mask dwi_mask.mif.gz -fslgrad /Users/standarduser/Desktop/FTOdata/dwi.bvec /Users/standarduser/Desktop/FTOdata/dwi.bval -nthreads 8 -force 
  
  done
+
+3. The step 3 and 4 have finished. But some subjects failed to run dwibiascorrect. 
