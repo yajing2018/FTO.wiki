@@ -29,8 +29,7 @@ cd ${sub}
 #step3:estimate a brain mask
 
 #dwi2mask mr_dwi_denoised_gibbs_preproc.mif.gz -force dwi_mask.mif.gz
-# the obtained mask by using dwi2mask looks weird. 
-# either create mask as following: 
+# the obtained mask by using dwi2mask looks weird, then create mask as following: 
     
     dwiextract mr_dwi_denoised_gibbs_preproc.mif.gz - -bzero -nthreads 8 | mrmath - mean -force meanb0.mif.gz -axis 3 -nthreads 8
     mrconvert meanb0.mif.gz meanb0.nii.gz
