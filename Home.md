@@ -26,8 +26,8 @@ code:
 
 cat "dtinames.txt" | while read sub;do 
 cd ${sub}
-
 #step3:estimate a brain mask
+
 #dwi2mask mr_dwi_denoised_gibbs_preproc.mif.gz -force dwi_mask.mif.gz
 # the obtained mask by using dwi2mask looks weird. 
 # either create mask as following: 
@@ -38,6 +38,7 @@ cd ${sub}
     mrconvert meanb0_brain_mask.nii.gz dwi_mask.mif.gz -force 
 	
 #step4: bias field correction
+
     dwibiascorrect mr_dwi_denoised_gibbs_preproc.mif.gz mr_dwi_denoised_gibbs_preproc_bias.mif.gz -ants -mask dwi_mask.mif.gz -fslgrad /Users/standarduser/Desktop/FTOdata/dwi.bvec /Users/standarduser/Desktop/FTOdata/dwi.bval -nthreads 8 -force 
  
  done
